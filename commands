@@ -1,0 +1,21 @@
+-- Generate db migration
+
+ 5073  docker run --name postgres18 -p 5432:5432 -e POSTGRES_USER=root -e POSTGRES_PASSWORD=secret -d postgres:18-alpine
+ 
+ 5081  migrate --version
+ 5082  migrate create -ext sql -dir db/migration -seq init_schema
+ 
+ 5085  docker exec -it postgres18 /bin/sh
+ 5086  touch Makefile
+
+ 5093  make createdb
+ 5094  make postgres
+ 5095  make createdb
+ 5099  migrate -path db/migration -database "postgresql://root:secret@localhost:5432/sbank?sslmode=disable" -verbose up
+ 5100  ls -l db/migration
+ 5101  make migratedown
+ 5102  make migrateup
+
+migrate create -ext sql -dir db/migration -seq init_schema
+
+brew install sqlc
